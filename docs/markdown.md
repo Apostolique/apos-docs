@@ -146,6 +146,15 @@ var foo = function (bar) {
 console.log(foo(5));
 ```
 
+Add a label after the language to change the text in the top right corner.
+For example, `rust : main.rs` shows `main.rs` and keeps Rust highlighting.
+
+```rust : main.rs
+fn main() {
+  println!("Hello, world!");
+}
+```
+
 Initial line number:
 
 ```js {lineStart:42}
