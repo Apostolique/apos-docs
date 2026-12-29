@@ -40,7 +40,9 @@ module.exports = md => {
     const token = tokens[i];
 
     const fenceOptions = parseOptions(token.info)
-    const lang = token.info.replace(CODE_OPTIONS_RE, '').trim();
+    const [language, ...label] = token.info.replace(CODE_OPTIONS_RE, '').split(':');
+    const lang = language.trim();
+    const displayLang = md.utils.escapeHtml(label.join(':').trim() || lang);
     const content = token.content;
 
     const lineStart =
@@ -61,6 +63,6 @@ module.exports = md => {
     }
 
     const lines = generateLineNumbers(code, lineStart - 1);
-    return `<div class="code-select"><div class="code-highlight" lang="${lang}"><pre class="syntax"><code>${lines}${code}</code></pre></div></div>`;
+    return `<div class="code-select"><div class="code-highlight" lang="${displayLang}"><pre class="syntax"><code>${lines}${code}</code></pre></div></div>`;
   };
 };
